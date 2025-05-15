@@ -1,0 +1,26 @@
+docker run -d --name bank_app_container -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=password -e POSTGRES_DB=bank -p 5432:5432 -v pgdata:/var/lib/postgresql/data --restart=always postgres
+
+-- Crear la tabla del Cliente
+CREATE TABLE Cliente (
+  cliente_id SERIAL PRIMARY KEY,
+  nombres VARCHAR(100) NOT NULL,
+  apellidos VARCHAR(100) NOT NULL,
+  cedula VARCHAR(100) NOT NULL
+);
+
+-- Crear la tabla del Cuenta
+CREATE TABLE Cuenta (
+  cuenta_id SERIAL PRIMARY KEY,
+  cliente_id INT NOT NULL,
+  balance FLOAT NOT NULL DEFAULT 5,
+  FOREIGN KEY (cliente_id) REFERENCES Cliente(cliente_id)
+);
+
+-- Crear la tabla de los Movimientos
+CREATE TABLE Movimientos (
+  movimiento_id SERIAL PRIMARY KEY,
+  cuenta_id INT NOT NULL,
+  valor FLOAT NOT NULL,
+  fecha_movimiento DATE NOT NULL DEFAULT CURRENT_DATE,
+  FOREIGN KEY (cuenta_id) REFERENCES Cuenta(cuenta_id)
+);
