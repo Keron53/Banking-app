@@ -1,8 +1,18 @@
 const pool = require('../db');
 
 class Movimientos {
+  // Crear movimiento normalmente (sin transacción)
   static async crear({ cuenta_id, valor }) {
     const result = await pool.query(
+      'INSERT INTO Movimientos (cuenta_id, valor) VALUES ($1, $2) RETURNING *',
+      [cuenta_id, valor]
+    );
+    return result.rows[0];
+  }
+
+  // Crear movimiento dentro de una transacción (se usa client)
+  static async crearConCliente(client, { cuenta_id, valor }) {
+    const result = await client.query(
       'INSERT INTO Movimientos (cuenta_id, valor) VALUES ($1, $2) RETURNING *',
       [cuenta_id, valor]
     );

@@ -8,7 +8,7 @@ CREATE TABLE Cliente (
   cedula VARCHAR(100) NOT NULL
 );
 
--- Crear la tabla del Cuenta
+-- Crear la tabla de la Cuenta
 CREATE TABLE Cuenta (
   cuenta_id SERIAL PRIMARY KEY,
   cliente_id INT NOT NULL,
